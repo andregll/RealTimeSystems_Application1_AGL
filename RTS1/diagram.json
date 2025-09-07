@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "Benny Meisels",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -4.9,
+      "left": 4.6,
+      "attrs": { "builder": "esp-idf" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 71.33, "left": 152, "attrs": { "color": "red" } },
+    { "type": "wokwi-logic-analyzer", "id": "logic1", "top": 0.35, "left": 201.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led1:A", "esp:D2", "Yellow", [ "v0" ] ],
+    [ "logic1:D0", "led1:A", "green", [ "h0" ] ],
+    [ "logic1:GND", "esp:GND.1", "black", [ "h-76.8", "v57.6" ] ]
+  ],
+  "dependencies": {}
+}
